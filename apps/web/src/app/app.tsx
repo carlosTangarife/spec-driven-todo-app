@@ -9,7 +9,7 @@ export function App() {
   const { todos, loading, error, refetch } = useTodoList();
   return (
     <div>
-      <NxWelcome title="web" />
+      {/* <NxWelcome title="web" /> */}
       <AddTodoForm onSuccess={refetch} />
       <TodoList todos={todos} loading={loading} error={error} />
     </div>
