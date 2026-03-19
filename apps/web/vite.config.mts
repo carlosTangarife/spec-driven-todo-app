@@ -1,10 +1,16 @@
 /// <reference types='vitest' />
+import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const appRoot = import.meta.dirname;
+
 export default defineConfig(() => ({
-  root: import.meta.dirname,
+  root: appRoot,
   cacheDir: '../../node_modules/.vite/apps/web',
+  css: {
+    postcss: path.resolve(appRoot, 'postcss.config.js'),
+  },
   server: {
     port: 4200,
     host: 'localhost',
