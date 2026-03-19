@@ -21,6 +21,7 @@ This document defines the baseline architecture for the todo platform. All new w
 
 - `apps/web` — React (Vite) frontend.
 - `apps/api` — NestJS backend.
+- `infra/` — AWS CDK app (TodoPlatformStack: S3, CloudFront, App Runner, DynamoDB). See `docs/deployment.md`.
 - `libs/` — Shared and domain libraries (to be added by feature; see stack-baseline).
 - `docs/` — Project documentation (workflow, architecture, stack).
 - `openspec/` — Specifications and change records.

@@ -67,6 +67,7 @@ Stack and conventions for this workspace. Aligned with **screaming architecture*
 - **Screaming architecture (infra):**  
   - Resources and naming reflect **domain** (e.g. `todo-table`, `user-uploads-bucket`), not generic names (`data-table`, `bucket-1`).  
   - One stack (or sub-stack) per bounded context when it simplifies ownership and blast radius.
+  - **IaC location:** `infra/` at repo root; AWS CDK (TypeScript). See `docs/iac-choice.md` and `docs/deployment.md`.
 
 ---
 
