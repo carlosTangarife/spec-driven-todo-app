@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { CreateTodoHandler } from './application/create-todo.handler';
 import { ListTodosHandler } from './application/list-todos.handler';
+import { UpdateTodoHandler } from './application/update-todo.handler';
 import { TODO_REPOSITORY } from './domain/ports/todo-repository.port';
 import { InMemoryTodoRepository } from './infrastructure/in-memory-todo.repository';
 import { TodoController } from './todo.controller';
@@ -10,6 +11,7 @@ import { TodoController } from './todo.controller';
   providers: [
     CreateTodoHandler,
     ListTodosHandler,
+    UpdateTodoHandler,
     { provide: TODO_REPOSITORY, useClass: InMemoryTodoRepository },
   ],
 })

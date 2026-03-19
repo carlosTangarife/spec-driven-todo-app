@@ -1,24 +1,33 @@
+import { useCallback, useState } from 'react';
+import type { TodoItem } from './api/todo-api.types';
+import { useUpdateTodo } from './useUpdateTodo';
 import type { UseTodoListResult } from './useTodoList';
 
 interface TodoListProps {
   todos: UseTodoListResult['todos'];
   loading: boolean;
   error: string | null;
+  refetch: () => Promise<void>;
 }
 
 /**
- * Minimal list of todos. Renders empty state, loading, error, or list.
+ * Minimal list of todos with inline edit. Renders empty state, loading, error, or list.
  */
-export function TodoList({ todos, loading, error }: TodoListProps) {
+export function TodoList({ todos, loading, error, refetch }: TodoListProps) {
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState('');
+  const onUpdateSuccess = useCallback(() => {
+    refetch();
+    setEditingId(null);
+    setEditTitle('');
+  }, [refetch]);
+  const { update, loading: updateLoading, error: updateError } = useUpdateTodo(onUpdateSuccess);
+
   if (loading) {
     return <p aria-busy="true">Loading todos…</p>;
   }
   if (error) {
-    return (
-      <p role="alert">
-        {error}
-      </p>
-    );
+    return <p role="alert">{error}</p>;
   }
   if (todos.length === 0) {
     return <p>No todos yet. Add one above.</p>;
@@ -26,13 +35,80 @@ export function TodoList({ todos, loading, error }: TodoListProps) {
   return (
     <section aria-label="Todo list">
       <h2>Todos</h2>
+      {updateError && (
+        <p role="alert" style={{ color: 'var(--error, #b00)' }}>
+          {updateError}
+        </p>
+      )}
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            <span>{todo.title}</span>
+            {editingId === todo.id ? (
+              <TodoEditRow
+                todo={todo}
+                editTitle={editTitle}
+                setEditTitle={setEditTitle}
+                onSave={() => update(todo.id, editTitle)}
+                onCancel={() => {
+                  setEditingId(null);
+                  setEditTitle('');
+                }}
+                saving={updateLoading}
+              />
+            ) : (
+              <>
+                <span>{todo.title}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingId(todo.id);
+                    setEditTitle(todo.title);
+                  }}
+                  aria-label={`Edit ${todo.title}`}
+                >
+                  Edit
+                </button>
+              </>
+            )}
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+interface TodoEditRowProps {
+  todo: TodoItem;
+  editTitle: string;
+  setEditTitle: (v: string) => void;
+  onSave: () => void;
+  onCancel: () => void;
+  saving: boolean;
+}
+
+function TodoEditRow({
+  todo,
+  editTitle,
+  setEditTitle,
+  onSave,
+  onCancel,
+  saving,
+}: TodoEditRowProps) {
+  return (
+    <>
+      <input
+        type="text"
+        value={editTitle}
+        onChange={(e) => setEditTitle(e.target.value)}
+        aria-label={`Edit todo ${todo.id}`}
+        disabled={saving}
+      />
+      <button type="button" onClick={onSave} disabled={saving || !editTitle.trim()}>
+        {saving ? 'Saving…' : 'Save'}
+      </button>
+      <button type="button" onClick={onCancel} disabled={saving}>
+        Cancel
+      </button>
+    </>
   );
 }
