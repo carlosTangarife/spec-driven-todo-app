@@ -9,6 +9,7 @@ vi.mock('./api/todo-api', () => ({
   listTodos: vi.fn(),
   createTodo: vi.fn(),
   updateTodo: vi.fn(),
+  deleteTodo: vi.fn(),
 }));
 
 describe('TodoList', () => {
@@ -44,6 +45,23 @@ describe('TodoList', () => {
     expect(screen.getByText('Buy milk')).toBeInTheDocument();
     expect(screen.getByText('Walk dog')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /edit buy milk/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /delete buy milk/i })).toBeInTheDocument();
+  });
+
+  it('calls delete API when Delete is clicked', async () => {
+    const { deleteTodo } = await import('./api/todo-api');
+    vi.mocked(deleteTodo).mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    render(
+      <TodoList
+        todos={[{ id: '1', title: 'Buy milk' }]}
+        loading={false}
+        error={null}
+        refetch={noopRefetch}
+      />
+    );
+    await user.click(screen.getByRole('button', { name: /delete buy milk/i }));
+    expect(deleteTodo).toHaveBeenCalledWith('1');
   });
 
   it('shows inline edit row when Edit is clicked', async () => {

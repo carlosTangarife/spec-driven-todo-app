@@ -64,3 +64,18 @@ export async function updateTodo(
   }
   return data as UpdateTodoResponse;
 }
+
+/**
+ * Delete a todo by id. Resolves on 204; throws on 404 or other error.
+ */
+export async function deleteTodo(id: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/todos/${id}`, { method: 'DELETE' });
+  if (res.status === 404) {
+    const data = await res.json().catch(() => ({}));
+    const err: ApiValidationError & { status: number } = { ...data, status: 404 };
+    throw err;
+  }
+  if (!res.ok) {
+    throw new Error(`Delete failed: ${res.status}`);
+  }
+}
