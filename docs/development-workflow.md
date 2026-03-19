@@ -18,11 +18,45 @@ We use **trunk-based development** as the mandatory branching model.
 
 Use lowercase, hyphen-separated names:
 
-- `feature/<short-description>` — New capability or user-facing change (e.g. `feature/todo-list-api`).
+- `feature/<short-description>` — New capability or user-facing change (e.g. `feature/todo-list-api`, `feature/edit-todo`).
 - `fix/<short-description>` — Bug fix (e.g. `fix/login-validation`).
 - `chore/<short-description>` — Tooling, docs, refactors (e.g. `chore/upgrade-nx`).
 
 Keep descriptions short and recognizable.
+
+---
+
+## Commit message standard
+
+Use **Conventional Commits** (lowercase, present tense) so history and automation stay consistent:
+
+- **feat(scope):** new user-facing or API capability (e.g. `feat(todo): add edit-todo endpoint and UI`).
+- **fix(scope):** bug fix (e.g. `fix(web): correct list refetch after create`).
+- **chore(scope):** tooling, config, or OpenSpec-only changes (e.g. `chore(openspec): add change edit-todo`).
+- **docs(scope):** documentation only (e.g. `docs(openspec): archive change edit-todo, promote spec`).
+- **test(scope):** tests only (e.g. `test(todo): add TodoList tests`).
+
+**Scope** can be the change id, area (`todo`, `web`, `api`), or `openspec`. **Description:** start with a verb (add, fix, update); keep the first line under ~72 characters. Optionally add a body line: `OpenSpec change: <change-id>`.
+
+Use the **`/openspec-commit`** Cursor command to generate a message from `git diff main` and the OpenSpec proposal (and archive context).
+
+---
+
+## OpenSpec and feature branches
+
+OpenSpec changes are developed on **feature branches** and merged to `main` when archived.
+
+1. **New change** — When you create a new OpenSpec change (e.g. via `/openspec-proposal` for `edit-todo`):
+   - Create branch **`feature/<change-id>`** from **`main`** (e.g. `feature/edit-todo`).
+   - All work for that change (proposal, implementation with `/openspec-apply`) happens on this branch.
+2. **Commit** — Before archiving, commit all work with an intelligent message: run **`/openspec-commit`** (or let **`/openspec-archive`** do it, since archive runs the same commit logic first).
+3. **Archive** — When you run **`/openspec-archive`** for that change:
+   - It first ensures everything is committed (using the same logic as `/openspec-commit`).
+   - Then it promotes the spec to `openspec/specs/<capability>/spec.md`, adds `status.md` in the change folder.
+   - **Merge** the feature branch into **`main`** (e.g. `git checkout main && git merge feature/edit-todo`).
+   - Optionally delete the feature branch after merge.
+
+So: one feature branch per OpenSpec change; before archive, all work is committed (via `/openspec-commit` or the same logic inside `/openspec-archive`); archiving = spec promotion + merge to `main`. If you use a PR workflow, open a PR from `feature/<change-id>` to `main` and merge the PR instead of merging locally; then run `/openspec-archive` to update docs and mark the change archived.
 
 ---
 
