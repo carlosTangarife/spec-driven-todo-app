@@ -3,6 +3,8 @@ import type {
   CreateTodoRequest,
   CreateTodoResponse,
   TodoItem,
+  UpdateTodoRequest,
+  UpdateTodoResponse,
 } from './todo-api.types';
 
 const API_BASE = '/api';
@@ -38,4 +40,27 @@ export async function createTodo(
     throw err;
   }
   return data as CreateTodoResponse;
+}
+
+/**
+ * Update a todo by id. Returns updated todo or throws with validation/404/API error info.
+ */
+export async function updateTodo(
+  id: string,
+  body: UpdateTodoRequest
+): Promise<UpdateTodoResponse> {
+  const res = await fetch(`${API_BASE}/todos/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err: ApiValidationError & { status: number } = {
+      ...data,
+      status: res.status,
+    };
+    throw err;
+  }
+  return data as UpdateTodoResponse;
 }

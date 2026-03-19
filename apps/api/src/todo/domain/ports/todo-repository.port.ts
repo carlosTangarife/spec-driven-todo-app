@@ -10,4 +10,5 @@ export const TODO_REPOSITORY = Symbol('TodoRepository');
 export interface TodoRepository {
   create(title: string): Promise<Todo>;
   findAll(): Promise<Todo[]>;
+  update(id: string, title: string): Promise<Todo | null>;
 }
