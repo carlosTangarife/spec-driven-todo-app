@@ -5,6 +5,17 @@
   "nx": {
     "name": "web",
     "targets": {
+      "test": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "pnpm exec vitest run --config apps/web/vite.config.mts"
+        },
+        "configurations": {
+          "watch": {
+            "command": "pnpm exec vitest"
+          }
+        }
+      },
       "lint": {
         "executor": "@nx/eslint:lint",
         "outputs": ["{options.outputFile}"],
