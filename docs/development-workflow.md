@@ -48,15 +48,16 @@ OpenSpec changes are developed on **feature branches** and merged to `main` when
 
 1. **New change** — When you create a new OpenSpec change (e.g. via `/openspec-proposal` for `edit-todo`):
    - Create branch **`feature/<change-id>`** from **`main`** (e.g. `feature/edit-todo`).
-   - All work for that change (proposal, implementation with `/openspec-apply`) happens on this branch.
-2. **Commit** — Before archiving, commit all work with an intelligent message: run **`/openspec-commit`** (or let **`/openspec-archive`** do it, since archive runs the same commit logic first).
-3. **Archive** — When you run **`/openspec-archive`** for that change:
-   - It first ensures everything is committed (using the same logic as `/openspec-commit`).
-   - Then it promotes the spec to `openspec/specs/<capability>/spec.md`, adds `status.md` in the change folder.
-   - **Merge** the feature branch into **`main`** (e.g. `git checkout main && git merge feature/edit-todo`).
+   - All work for that change (proposal, implementation with `/openspec-apply`) happens on this branch. Do **not** commit yet; the commit is done in the archive step.
+2. **Archive** — When you run **`/openspec-archive`** for that change:
+   - It runs the archive steps: promotes the spec to `openspec/specs/<capability>/spec.md`, adds `status.md` in the change folder, updates `openspec/README.md` if needed.
+   - **Then** it makes **one single commit** on the feature branch with everything (implementation + archive artifacts), using a conventional message inferred from the proposal and diff vs `main`. **One commit per feature.**
+   - It **merges** the feature branch into **`main`** (e.g. `git checkout main && git merge --no-ff feature/edit-todo`).
+   - It leaves you on **`main`**.
    - Optionally delete the feature branch after merge.
+3. **Commit** — Use **`/openspec-commit`** only when you want to suggest or create a commit *without* archiving (e.g. a WIP commit). For the final integration, **`/openspec-archive`** does the single commit after the archive steps.
 
-So: one feature branch per OpenSpec change; before archive, all work is committed (via `/openspec-commit` or the same logic inside `/openspec-archive`); archiving = spec promotion + merge to `main`. If you use a PR workflow, open a PR from `feature/<change-id>` to `main` and merge the PR instead of merging locally; then run `/openspec-archive` to update docs and mark the change archived.
+So: one feature branch per OpenSpec change; **commit happens after archive** (one commit per feature, including code + spec promotion + status); then merge to `main` and you are back on `main`. If you use a PR workflow, open a PR from `feature/<change-id>` to `main`, merge the PR, then run `/openspec-archive` to update docs and mark the change archived (it will only add/commit the archive artifacts if the code was already merged).
 
 ---
 
