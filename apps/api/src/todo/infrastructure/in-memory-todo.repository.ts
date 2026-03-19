@@ -29,4 +29,8 @@ export class InMemoryTodoRepository implements TodoRepository {
     this.store.set(id, updated);
     return updated;
   }
+
+  async delete(id: string): Promise<boolean> {
+    return this.store.delete(id);
+  }
 }

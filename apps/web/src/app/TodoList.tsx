@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import type { TodoItem } from './api/todo-api.types';
+import { useDeleteTodo } from './useDeleteTodo';
 import { useUpdateTodo } from './useUpdateTodo';
 import type { UseTodoListResult } from './useTodoList';
 
@@ -11,7 +12,7 @@ interface TodoListProps {
 }
 
 /**
- * Minimal list of todos with inline edit. Renders empty state, loading, error, or list.
+ * Minimal list of todos with inline edit and delete. Renders empty state, loading, error, or list.
  */
 export function TodoList({ todos, loading, error, refetch }: TodoListProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -22,6 +23,9 @@ export function TodoList({ todos, loading, error, refetch }: TodoListProps) {
     setEditTitle('');
   }, [refetch]);
   const { update, loading: updateLoading, error: updateError } = useUpdateTodo(onUpdateSuccess);
+  const { deleteTodo: deleteTodoFn, loading: deleteLoading, error: deleteError } = useDeleteTodo(refetch);
+  const actionLoading = updateLoading || deleteLoading;
+  const actionError = updateError || deleteError;
 
   if (loading) {
     return <p aria-busy="true">Loading todos…</p>;
@@ -35,9 +39,9 @@ export function TodoList({ todos, loading, error, refetch }: TodoListProps) {
   return (
     <section aria-label="Todo list">
       <h2>Todos</h2>
-      {updateError && (
+      {actionError && (
         <p role="alert" style={{ color: 'var(--error, #b00)' }}>
-          {updateError}
+          {actionError}
         </p>
       )}
       <ul>
@@ -53,7 +57,7 @@ export function TodoList({ todos, loading, error, refetch }: TodoListProps) {
                   setEditingId(null);
                   setEditTitle('');
                 }}
-                saving={updateLoading}
+                saving={actionLoading}
               />
             ) : (
               <>
@@ -65,8 +69,17 @@ export function TodoList({ todos, loading, error, refetch }: TodoListProps) {
                     setEditTitle(todo.title);
                   }}
                   aria-label={`Edit ${todo.title}`}
+                  disabled={actionLoading}
                 >
                   Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteTodoFn(todo.id)}
+                  aria-label={`Delete ${todo.title}`}
+                  disabled={actionLoading}
+                >
+                  Delete
                 </button>
               </>
             )}

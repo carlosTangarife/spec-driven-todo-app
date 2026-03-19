@@ -11,4 +11,5 @@ export interface TodoRepository {
   create(title: string): Promise<Todo>;
   findAll(): Promise<Todo[]>;
   update(id: string, title: string): Promise<Todo | null>;
+  delete(id: string): Promise<boolean>;
 }
