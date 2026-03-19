@@ -1,0 +1,12 @@
+---
+description: Repository foundation and conventions. Apply when editing structure, docs, or workflow.
+globs: ["docs/**", "openspec/**", "AGENTS.md", "README.md"]
+---
+
+# Foundation rules
+
+- Follow **trunk-based development**: short-lived branches off `main`, merge back after review. No long-lived feature branches.
+- All documentation is in **English**. Keep it concise and actionable.
+- **Architecture and workflow** are defined in `docs/architecture.md` and `docs/development-workflow.md`. Do not contradict them without updating those docs.
+- **OpenSpec** specs live under `openspec/specs/`. Meaningful behavior or scope changes must be reflected in the relevant spec or in `openspec/changes/`.
+- **Stack and conventions**: see `docs/stack-baseline.md`. New code must align with the chosen stack and screaming architecture principles.
