@@ -1,8 +1,23 @@
-# New Nx Repository
+# Todo platform (Nx)
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+Nx monorepo: **web** (React + Vite) and **api** (NestJS). The web app proxies `/api` to the API server.
+
+## Run locally
+
+**You need both API and web running** for the app to work. From the repo root:
+
+```sh
+pnpm run serve
+```
+
+This starts the API on **http://localhost:3000** and the web app on **http://localhost:4200**. Open http://localhost:4200 in your browser.
+
+To run only one app:
+
+- API only: `pnpm run serve:api` (or `nx serve api`)
+- Web only: `pnpm run serve:web` (or `nx serve web`) — the list will fail with connection errors until the API is running.
 
 [Learn more about this workspace setup and its capabilities](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
 

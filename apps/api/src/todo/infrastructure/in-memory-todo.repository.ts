@@ -17,4 +17,8 @@ export class InMemoryTodoRepository implements TodoRepository {
     this.store.set(id, todo);
     return todo;
   }
+
+  async findAll(): Promise<Todo[]> {
+    return Array.from(this.store.values());
+  }
 }

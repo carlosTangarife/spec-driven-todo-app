@@ -6,7 +6,10 @@
     "typecheck": "nx run-many -t typecheck -p web api",
     "lint": "nx run-many -t lint -p web api",
     "build": "nx run-many -t build -p web api",
-    "ci": "pnpm run typecheck && pnpm run lint && pnpm run build"
+    "ci": "pnpm run typecheck && pnpm run lint && pnpm run build",
+    "serve": "nx run-many -t serve -p api web",
+    "serve:api": "nx serve api",
+    "serve:web": "nx serve web"
   },
   "private": true,
   "devDependencies": {

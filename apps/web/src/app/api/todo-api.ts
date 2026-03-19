@@ -2,9 +2,21 @@ import type {
   ApiValidationError,
   CreateTodoRequest,
   CreateTodoResponse,
+  TodoItem,
 } from './todo-api.types';
 
 const API_BASE = '/api';
+
+/**
+ * List all todos. Returns array of { id, title } or [] (R-LT-2).
+ */
+export async function listTodos(): Promise<TodoItem[]> {
+  const res = await fetch(`${API_BASE}/todos`);
+  if (!res.ok) {
+    throw new Error(`List failed: ${res.status}`);
+  }
+  return res.json() as Promise<TodoItem[]>;
+}
 
 /**
  * Create a todo. Returns the created todo or throws with validation/API error info.

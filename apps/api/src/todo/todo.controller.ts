@@ -1,19 +1,33 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+} from '@nestjs/common';
 import { CreateTodoHandler } from './application/create-todo.handler';
+import { ListTodosHandler } from './application/list-todos.handler';
 import { CreateTodoDto } from './dto/create-todo.dto';
 
 /**
- * Thin adapter: delegates to CreateTodoHandler. Validation via CreateTodoDto + ValidationPipe (4xx).
- * Success: 201 with { id, title } per spec R-AT-5.
+ * Thin adapter: delegates to handlers. Create: 201 + { id, title }. List: 200 + Todo[].
  */
 @Controller('todos')
 export class TodoController {
-  constructor(private readonly createTodoHandler: CreateTodoHandler) {}
+  constructor(
+    private readonly createTodoHandler: CreateTodoHandler,
+    private readonly listTodosHandler: ListTodosHandler
+  ) {}
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
   async create(@Body() dto: CreateTodoDto) {
-    const todo = await this.createTodoHandler.execute(dto.title);
-    return todo;
+    return this.createTodoHandler.execute(dto.title);
+  }
+
+  @Get()
+  async list() {
+    return this.listTodosHandler.execute();
   }
 }

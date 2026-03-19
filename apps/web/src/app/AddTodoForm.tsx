@@ -3,12 +3,17 @@ import { useCreateTodo } from './useCreateTodo';
 
 const TITLE_MAX = 500;
 
+interface AddTodoFormProps {
+  /** Called after a todo is created successfully; e.g. refetch list. */
+  onSuccess?: () => void;
+}
+
 /**
  * Minimal form: title input + submit. Shows validation/API errors and success.
  */
-export function AddTodoForm() {
+export function AddTodoForm({ onSuccess }: AddTodoFormProps) {
   const [title, setTitle] = useState('');
-  const { status, error, createdId, submit, reset } = useCreateTodo();
+  const { status, error, createdId, submit, reset } = useCreateTodo(onSuccess);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
