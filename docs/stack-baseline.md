@@ -22,7 +22,7 @@ Stack and conventions for this workspace. Aligned with **screaming architecture*
 | API client     | Zodios        | Typed REST client; schemas with Zod                  |
 | Validation     | Zod           | Shared schemas (API + forms)                         |
 | Routing        | React Router  | 6.x (data APIs, loaders, actions)                    |
-| Styling        | CSS / Tailwind| Utility-first; design tokens in CSS variables        |
+| Styling        | CSS / Tailwind| Utility-first; design tokens in `tailwind.config.js`; see `docs/ui-styling.md` for tokens and conventions |
 | Forms          | React Hook Form + Zod | Validation via `zodResolver`                  |
 | Testing        | Vitest + React Testing Library | Unit + integration in libs     |
 | E2E            | Playwright    | Critical user flows per feature                      |

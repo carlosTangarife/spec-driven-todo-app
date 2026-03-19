@@ -7,10 +7,11 @@ import { useTodoList } from './useTodoList';
 export function App() {
   const { todos, loading, error, refetch } = useTodoList();
   return (
-    <div>
-      {/* <NxWelcome title="web" /> */}
-      <AddTodoForm onSuccess={refetch} />
-      <TodoList todos={todos} loading={loading} error={error} refetch={refetch} />
+    <div className="min-h-screen bg-neutral-50 py-8 px-4">
+      <main className="mx-auto max-w-2xl space-y-8">
+        <AddTodoForm onSuccess={refetch} />
+        <TodoList todos={todos} loading={loading} error={error} refetch={refetch} />
+      </main>
     </div>
   );
 }
