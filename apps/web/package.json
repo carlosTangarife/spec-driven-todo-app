@@ -3,6 +3,16 @@
   "version": "0.0.1",
   "private": true,
   "nx": {
-    "name": "web"
+    "name": "web",
+    "targets": {
+      "lint": {
+        "executor": "@nx/eslint:lint",
+        "outputs": ["{options.outputFile}"],
+        "options": {
+          "eslintConfig": "eslint.config.mjs",
+          "lintFilePatterns": ["apps/web/**/*.ts", "apps/web/**/*.tsx"]
+        }
+      }
+    }
   }
 }

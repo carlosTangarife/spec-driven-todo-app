@@ -34,4 +34,17 @@ This document defines the baseline architecture for the todo platform. All new w
 3. **Dependencies inward** — Domain and application layers define ports; adapters (UI, HTTP, DB) implement them.
 4. **Consistency** — Same domain-oriented patterns on frontend (Nx feature libs) and backend (Nest modules); the repo “screams” the same architecture.
 
-Detailed stack and conventions: `docs/stack-baseline.md`. Delivery and branching: `docs/development-workflow.md` and `AGENTS.md`.
+Detailed stack and conventions: `docs/stack-baseline.md`. Delivery and branching: `docs/development-workflow.md` and `AGENTS.md`. Coding and testing standards: `docs/coding-standards.md` and `docs/testing-standards.md`.
+
+---
+
+## Quality gates (CI)
+
+The repository is set up so CI can run:
+
+- **Type checking**: `pnpm run typecheck` (runs `nx run-many -t typecheck -p web api`).
+- **Linting**: `pnpm run lint` (runs `nx run-many -t lint -p web api`).
+- **Build**: `pnpm run build` (runs `nx run-many -t build -p web api`).
+- **Tests**: When test targets exist, run `nx run-many -t test -p web api` (or include in a single `ci` script).
+
+Run all of the above with `pnpm run ci`. Add `test` to the pipeline when tests are introduced.

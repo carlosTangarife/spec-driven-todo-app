@@ -5,6 +5,14 @@
   "nx": {
     "name": "api",
     "targets": {
+      "lint": {
+        "executor": "@nx/eslint:lint",
+        "outputs": ["{options.outputFile}"],
+        "options": {
+          "eslintConfig": "eslint.config.mjs",
+          "lintFilePatterns": ["apps/api/**/*.ts"]
+        }
+      },
       "build": {
         "executor": "nx:run-commands",
         "options": {
